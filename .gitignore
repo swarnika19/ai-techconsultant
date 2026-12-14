@@ -1,0 +1,10 @@
+.env
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+task1-knowledge-brain/data/kb.sqlite
+task1-knowledge-brain/data/eval_additions.jsonl
+task2-inbox-agent/data/store.json
+task3-meeting-to-scope/data/

@@ -1,0 +1,12 @@
+SAMPLE ROLE-PLAY (replace with your own recorded meetings). Date: 2026-12-01. Client: Sunrise Directory.
+Consultant: Thanks for joining. Tell me what you want from the website work.
+Client: Our website search isn't great. We want customers to find members faster, and we'd like some filters. Maybe add AI search as well.
+Consultant: Which filters matter most?
+Client: We need filters for category and location. Price range filtering would be nice, our members list service prices.
+Consultant: And on phones?
+Client: The mobile menu is awkward. We want the menu to stay visible while people scroll on mobile.
+Consultant: Anything about payments or branding?
+Client: We need to change our logo on the site, the new one is a 300 by 80 PNG. Also we want order notification emails sent to our owner.
+Consultant: Budget and timing?
+Client: We'd like to launch by January 15. Budget is around $3000, but we're flexible.
+Consultant: Understood, I'll check what the product already supports.

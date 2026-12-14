@@ -1,0 +1,9 @@
+SAMPLE ROLE-PLAY (replace with your own recorded meetings). Date: 2026-12-03. Client: Green Basket Store.
+Consultant: What are you trying to improve in the store?
+Client: We need a simpler checkout, right now it takes five steps. We want a single page checkout.
+Client: We must accept Stripe payments, and I'm not sure if our bank in India works with it.
+Consultant: Notifications?
+Client: We want customers to get an order confirmation email, and the owner should get a notification for each new order.
+Client: Also we need a refund option in the admin so staff can refund a payment without calling the developer.
+Consultant: Deadline?
+Client: We have to go live by February 1. Budget is $5000.

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Knowledge Brain</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 14px;color:#1d2433}
+h1{font-size:22px}nav button{padding:8px 14px;border:1px solid #ccd;background:#f5f6fa;cursor:pointer;border-radius:6px;margin-right:4px}
+nav button.on{background:#2b59ff;color:#fff}.card{border:1px solid #dde;border-radius:8px;padding:12px;margin:10px 0}
+textarea,input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccd;border-radius:6px;font:inherit}
+.btn{padding:8px 16px;background:#2b59ff;color:#fff;border:0;border-radius:6px;cursor:pointer;margin-top:6px}
+.warn{background:#fff4e5;border-color:#ffc27a}.ok{background:#eefaf0}.small{font-size:13px;color:#566}.src{font-size:13px}
+</style></head><body>
+<h1>Knowledge Brain <span class="small" id="mode"></span></h1>
+<nav><button class="on" onclick="tab('chat',this)">Chat</button><button onclick="tab('esc',this)">Expert tasks</button><button onclick="tab('ing',this)">Ingestion</button></nav>
+<div id="chat"><div class="card"><textarea id="q" rows="2" placeholder="Ask a product question, e.g. How do I issue a refund?"></textarea>
+<button class="btn" onclick="ask()">Ask</button></div><div id="ans"></div></div>
+<div id="esc" hidden><div id="elist"></div></div>
+<div id="ing" hidden><div class="card"><button class="btn" onclick="run(false)">Crawl help center (first 20 pages)</button>
+<button class="btn" onclick="run(true)">Load offline demo articles</button> <button class="btn" onclick="run('full')">Full crawl</button>
+<pre id="status" class="small"></pre></div></div>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function tab(t,b){for(const x of['chat','esc','ing'])$(x).hidden=x!=t;document.querySelectorAll('nav button').forEach(e=>e.classList.remove('on'));b.classList.add('on');if(t=='esc')loadEsc();if(t=='ing')status()}
+async function api(p,o){const r=await fetch(p,o);if(!r.ok)throw new Error(await r.text());return r.json()}
+async function ask(){const q=$('q').value.trim();if(!q)return;$('ans').innerHTML='<div class="card">Thinking…</div>';
+ try{const d=await api('/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+ if(d.status=='error'){$('ans').innerHTML='<div class="card warn"><b>The AI service returned an error.</b><br><code>'+esc(d.error||'unknown')+'</code><div class="small">Common causes: wrong or unsaved LLM_API_KEY in .env, a model name your key cannot use (change FAST_MODEL / SMART_MODEL in .env), or the free per-minute limit. Fix .env, then restart.</div></div>';return}
+ let h=d.status=='answered'?`<div class="card ok"><div>${esc(d.answer).replace(/\n/g,'<br>')}</div>`:`<div class="card warn"><b>I don't have enough information to answer this safely.</b><br>A task was sent to a human expert (#${d.escalation_id}).`;
+ h+=`<div class="small">retrieval score ${d.retrieval_score} · ${d.latency_ms} ms</div>`;
+ if(d.sources.length)h+='<div class="src"><b>Sources</b><ul>'+d.sources.map(s=>`<li>${esc(s.title)} — <a href="${esc(s.url)}" target="_blank">${esc(s.url)}</a> (${s.relevance})${s.image_url?' 🖼 image evidence':''}</li>`).join('')+'</ul></div>';
+ $('ans').innerHTML=h+'</div>'}catch(e){$('ans').innerHTML='<div class="card warn">Service error: '+esc(e.message)+'</div>'}}
+async function loadEsc(){const l=await api('/escalations');$('elist').innerHTML=l.length?l.map(e=>`<div class="card"><b>#${e.id}</b> ${esc(e.question)} <span class="small">[${e.status}] ${esc(e.reason)}</span>
+ ${e.status=='open'?`<textarea id="a${e.id}" rows="2" placeholder="Expert answer"></textarea><button class="btn" onclick="res(${e.id},true)">Save & publish</button> <button class="btn" onclick="res(${e.id},false)">Save for review</button>`:`<div class="small">Answer: ${esc(e.expert_answer||'')}</div>${e.status=='resolved_pending_review'?`<button class="btn" onclick="appr(${e.id})">Approve</button>`:''}`}</div>`).join(''):'<div class="card">No expert tasks.</div>'}
+async function res(id,p){await api(`/escalations/${id}/resolve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answer:$('a'+id).value,publish:p})});loadEsc()}
+async function appr(id){await api(`/escalations/${id}/approve`,{method:'POST'});loadEsc()}
+async function run(m){const b=m===true?{samples:true}:m==='full'?{}:{limit:20};await api('/ingestion/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});status()}
+async function status(){$('status').textContent=JSON.stringify(await api('/ingestion/status'),null,2)}
+api('/health').then(h=>$('mode').textContent=h.mock_llm?'(MOCK mode: add LLM_API_KEY to .env)':'('+h.provider+' · '+h.model+')');
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+</script></body></html>

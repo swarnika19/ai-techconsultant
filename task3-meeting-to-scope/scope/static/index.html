@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Meeting to Scope</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:20px auto;padding:0 14px;color:#1d2433}
+.card{border:1px solid #dde;border-radius:8px;padding:12px;margin:10px 0}textarea,input,select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccd;border-radius:6px;font:inherit}
+.btn{padding:8px 14px;background:#2b59ff;color:#fff;border:0;border-radius:6px;cursor:pointer;margin:4px 4px 0 0}.btn.g{background:#1f9d55}.btn.o{background:#667}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #dde;padding:5px;text-align:left;vertical-align:top}
+.tag{padding:1px 7px;border-radius:10px;font-size:12px;background:#eef}.new{background:#d8f5e0}.modified{background:#fff0c2}.removed{background:#fcd9d9}
+.warn{background:#fff4e5}.small{font-size:13px;color:#566}</style></head><body>
+<h1>Meeting → Scope of Work <span class="small" id="mode"></span></h1>
+<div class="card"><b>1. Project</b><div style="display:flex;gap:8px"><input id="pname" placeholder="Project name (e.g. Sunrise Directory)"><button class="btn" onclick="newp()">Create</button>
+<select id="plist" onchange="load(this.value)" style="max-width:260px"></select></div></div>
+<div class="card"><b>2. Add a meeting transcript</b> <span class="small">(first meeting, or a follow-up once the first version is approved)</span>
+<div><select id="samp" onchange="useSample()" style="max-width:320px"><option value="">Load a sample transcript…</option></select></div>
+<textarea id="txt" rows="7" placeholder="Paste transcript here"></textarea><button class="btn" onclick="addm()">Analyse meeting</button> <span id="busy" class="small"></span></div>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);let P=null,SAMP=[];const E=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function api(p,o){const r=await fetch(p,o);const t=await r.text();let j;try{j=JSON.parse(t)}catch{j=t}if(!r.ok)throw new Error(j.detail||t);return j}
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+async function plist(sel){const l=await api('/projects');$('plist').innerHTML='<option value="">Open project…</option>'+l.map(p=>`<option value="${p.id}" ${p.id==sel?'selected':''}>${E(p.name)} (${p.versions.length} versions)</option>`).join('')}
+async function newp(){const n=$('pname').value.trim();if(!n)return;const p=await post('/projects',{name:n});await plist(p.id);load(p.id)}
+async function load(id){if(!id)return;P=await api('/projects/'+id);render()}
+async function addm(){if(!P)return alert('Create or open a project first');$('busy').textContent='Analysing… (can take a minute with real AI)';
+ try{await post(`/projects/${P.id}/meetings`,{text:$('txt').value,label:'Meeting '+(P.meetings.length+1),date:''});await load(P.id);$('txt').value=''}catch(e){alert(e.message)}$('busy').textContent=''}
+function useSample(){const s=SAMP[$('samp').value];if(s)$('txt').value=s.text}
+async function act(n,a){try{if(a=='approve'){const r=prompt('Reviewer name');if(!r)return;await post(`/projects/${P.id}/versions/${n}/approve`,{reviewer:r})}else await post(`/projects/${P.id}/versions/${n}/send`);}catch(e){alert(e.message)}load(P.id)}
+async function saveProp(n){await api(`/projects/${P.id}/versions/${n}/proposal`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({proposal:$('prop'+n).value})});alert('Saved');load(P.id)}
+function render(){if(!P)return;const v=P.versions[P.versions.length-1];if(!v){$('out').innerHTML='<div class="card">No versions yet.</div>';return}
+ let h=`<div class="card"><b>Version ${v.n}</b> <span class="tag">${v.status}</span> <span class="small">mode: ${v.llm_mode}${v.approved_by?' · approved by '+E(v.approved_by):''}${v.sent_at?' · SENT (simulated)':''}</span><div>`;
+ if(v.status=='draft')h+=`<button class="btn g" onclick="act(${v.n},'approve')">Approve (human)</button>`;
+ h+=`<button class="btn o" onclick="act(${v.n},'send')">Send to client</button><span class="small"> Send is blocked unless approved.</span></div></div>`;
+ if(v.change_report){const c=v.change_report,ch=c.changes;h+=`<div class="card"><b>What changed vs approved version ${c.compared_against_version}</b><ul>`+
+  ch.added.map(x=>`<li><span class="tag new">NEW / OUT OF SCOPE</span> ${x.id} ${E(x.title)} — ${x.extra_hours_likely} h ≈ ${x.extra_price} (quote separately)</li>`).join('')+
+  ch.modified.map(x=>`<li><span class="tag modified">MODIFIED</span> ${x.id} ${E(x.title)}<div class="small">was: ${E(x.before)}</div></li>`).join('')+
+  ch.removed.map(x=>`<li><span class="tag removed">REMOVED</span> ${x.id} ${E(x.title)} (−${x.hours_saved_likely} h)</li>`).join('')+
+  Object.entries(c.constraint_changes).map(([k,d])=>`<li><b>${k}</b>: ${E(d.before)} → ${E(d.after)}</li>`).join('')+
+  `</ul><div class="small">Likely hours ${c.estimate_delta.before_likely} → ${c.estimate_delta.after_likely} (Δ ${c.estimate_delta.delta}) · unchanged: ${ch.unchanged.join(', ')||'none'}</div></div>`}
+ h+=`<div class="card"><b>Requirements</b> <span class="small">deadline: ${E(v.constraints.deadline||'?')} · budget: ${E(v.constraints.budget||'?')}</span><table><tr><th>ID</th><th>Requirement</th><th>Status</th><th>Product check (Task 1)</th><th>Hours L/Likely/H</th><th>Source</th></tr>`+
+  v.requirements.map(r=>{const t=(r.tasks||[]);const s=k=>t.reduce((a,x)=>a+x[k],0);return`<tr><td>${r.id} <span class="tag ${r.change}">${r.change}</span></td><td><b>${E(r.title)}</b><div class="small">${E(r.description)}</div></td><td>${r.status}<br>${r.origin}</td>
+  <td><span class="tag">${E(r.feasibility?.category)}</span><div class="small">${E(r.feasibility?.reasoning)}</div></td><td>${s('low')} / ${s('likely')} / ${s('high')}</td><td class="small">${(r.sources||[]).map(q=>q.meeting+' L'+q.line+': “'+E(q.quote).slice(0,80)+'”').join('<br>')}</td></tr>`}).join('')+
+  `</table><div><b>Total:</b> ${v.estimate.low}–${v.estimate.high} h (likely ${v.estimate.likely}, expected ${v.estimate.expected}) × ${v.estimate.rate} ${v.estimate.currency} = <b>${v.estimate.total} ${v.estimate.currency}</b> <span class="small">${E(v.estimate.note)}</span></div></div>`;
+ if(v.open_questions.length)h+=`<div class="card warn"><b>Open questions / risks</b><ul>${v.open_questions.map(q=>`<li>${E(q)}</li>`).join('')}</ul></div>`;
+ if(v.issues.length)h+=`<div class="card warn"><b>Reviewer checks</b><ul>${v.issues.map(i=>`<li>[${i.severity}] ${E(i.msg)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="card"><b>Proposal (editable until approved)</b><textarea id="prop${v.n}" rows="14" ${v.status!='draft'?'readonly':''}>${E(v.proposal)}</textarea>${v.status=='draft'?`<button class="btn" onclick="saveProp(${v.n})">Save edits</button>`:''}</div>`;
+ h+=`<div class="card small"><b>Audit</b><br>${P.audit.map(a=>a.at+' — '+E(a.event)).join('<br>')}</div>`;$('out').innerHTML=h}
+api('/samples').then(s=>{SAMP=s;$('samp').innerHTML+=s.map((x,i)=>`<option value="${i}">${x.file}</option>`).join('')});plist();
+api('/health').then(h=>$('mode').textContent=(h.mock_llm?'(MOCK mode) ':'')+'· Knowledge Brain: '+h.knowledge_brain);
+</script></body></html>

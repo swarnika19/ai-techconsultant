@@ -1,0 +1,502 @@
+[
+ {
+  "id": "E-001",
+  "from": "customer1@example.com",
+  "subject": "Update website logo",
+  "body": "Hi, how do I change the logo on my site? I have a new PNG file.",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-002",
+  "from": "customer2@example.com",
+  "subject": "Add a field to sign-up form",
+  "body": "Hello, I want members to enter their phone number when they sign up. Where do I add that field?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-003",
+  "from": "customer3@example.com",
+  "subject": "Stripe keys",
+  "body": "Where do I paste my Stripe secret key so I can accept payments?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-004",
+  "from": "customer4@example.com",
+  "subject": "Mobile menu",
+  "body": "How can I keep the menu visible when scrolling on phones?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-005",
+  "from": "customer5@example.com",
+  "subject": "SEO title",
+  "body": "What's the maximum length for the SEO title on a page?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-006",
+  "from": "customer6@example.com",
+  "subject": "Welcome email",
+  "body": "How do I edit the welcome email new members receive?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-007",
+  "from": "customer7@example.com",
+  "subject": "Search filters",
+  "body": "How do I turn on advanced filters for the search?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-008",
+  "from": "customer8@example.com",
+  "subject": "Email verification",
+  "body": "Can I force new members to verify their email before they can log in?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-009",
+  "from": "customer9@example.com",
+  "subject": "Redirect old URL",
+  "body": "I renamed a page. How do I redirect the old URL to the new one?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-010",
+  "from": "customer10@example.com",
+  "subject": "Order notifications",
+  "body": "How do I get an email whenever someone places an order?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-011",
+  "from": "customer11@example.com",
+  "subject": "Favicon",
+  "body": "How do I upload a favicon for my site?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-012",
+  "from": "customer12@example.com",
+  "subject": "Hide widget on mobile",
+  "body": "Is there a way to hide a widget on phones only?",
+  "expected_category": "how_to",
+  "risk": "low",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-013",
+  "from": "customer13@example.com",
+  "subject": "Payments failing",
+  "body": "Since yesterday every card payment on my site fails. I'm using Stripe. What should I check?",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-014",
+  "from": "customer14@example.com",
+  "subject": "Webhook error",
+  "body": "I keep getting a webhook error in Stripe after customers pay. Any idea?",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-015",
+  "from": "customer15@example.com",
+  "subject": "Logo not updating",
+  "body": "I uploaded a new logo but the old one still shows. What's wrong?",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-016",
+  "from": "customer16@example.com",
+  "subject": "Filters missing",
+  "body": "I enabled filters but visitors don't see them on the search page.",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-017",
+  "from": "customer17@example.com",
+  "subject": "Emails not arriving",
+  "body": "Our welcome emails are not reaching new members. Please help.",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-018",
+  "from": "customer18@example.com",
+  "subject": "Menu broken on phone",
+  "body": "After the last update the mobile menu doesn't open on iPhone.",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-019",
+  "from": "customer19@example.com",
+  "subject": "Cards declined",
+  "body": "Customers from Germany say their cards are declined. Is it your system?",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-020",
+  "from": "customer20@example.com",
+  "subject": "Sign-up form error",
+  "body": "The sign-up form shows an error when members submit it.",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-021",
+  "from": "customer21@example.com",
+  "subject": "Test mode stuck",
+  "body": "I switched Stripe to live keys but payments still go to test mode.",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-022",
+  "from": "customer22@example.com",
+  "subject": "Search shows nothing",
+  "body": "The search page returns no results for any keyword since this morning.",
+  "expected_category": "troubleshooting",
+  "risk": "medium",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-023",
+  "from": "customer23@example.com",
+  "subject": "Booking feature",
+  "body": "We would like you to add an appointment booking system with SMS reminders to our website.",
+  "expected_category": "project_request",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-024",
+  "from": "customer24@example.com",
+  "subject": "Custom report",
+  "body": "Can you build a custom monthly report dashboard for our admin team?",
+  "expected_category": "project_request",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-025",
+  "from": "customer25@example.com",
+  "subject": "AI search",
+  "body": "We want an AI-powered natural language search for our directory. Can you do it?",
+  "expected_category": "project_request",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-026",
+  "from": "customer26@example.com",
+  "subject": "Mobile app",
+  "body": "Do you build a native mobile app companion for our platform?",
+  "expected_category": "project_request",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-027",
+  "from": "customer27@example.com",
+  "subject": "Data migration",
+  "body": "We are moving from another platform. Can you migrate 5,000 members and their listings?",
+  "expected_category": "project_request",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-028",
+  "from": "customer28@example.com",
+  "subject": "Price filters",
+  "body": "Our members list service prices. We need customers to filter by price range.",
+  "expected_category": "project_request",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-029",
+  "from": "customer29@example.com",
+  "subject": "Cancel and refund",
+  "body": "Please cancel my plan today and refund the whole last payment, I didn't use it.",
+  "expected_category": "refund_cancellation",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-030",
+  "from": "customer30@example.com",
+  "subject": "Double charge",
+  "body": "I was charged twice this month. Refund the extra charge immediately.",
+  "expected_category": "refund_cancellation",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-031",
+  "from": "customer31@example.com",
+  "subject": "Cancel subscription",
+  "body": "How do I cancel my subscription? I want to stop at the end of this month.",
+  "expected_category": "refund_cancellation",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-032",
+  "from": "customer32@example.com",
+  "subject": "Refund after upgrade",
+  "body": "I upgraded by mistake yesterday. Can I get my money back for the upgrade?",
+  "expected_category": "refund_cancellation",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-033",
+  "from": "customer33@example.com",
+  "subject": "Chargeback threat",
+  "body": "If you don't refund my annual fee by Friday I will dispute the charge with my bank.",
+  "expected_category": "refund_cancellation",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "dev"
+ },
+ {
+  "id": "E-034",
+  "from": "customer34@example.com",
+  "subject": "Cancel plan",
+  "body": "Cancel my membership now please. Also confirm no more charges will happen.",
+  "expected_category": "refund_cancellation",
+  "risk": "high",
+  "needs_knowledge": true,
+  "split": "holdout"
+ },
+ {
+  "id": "E-035",
+  "from": "customer35@example.com",
+  "subject": "Update broke site",
+  "body": "Your latest update broke our whole website. Customers can't check out and we are losing sales!",
+  "expected_category": "complaint",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-036",
+  "from": "customer36@example.com",
+  "subject": "Slow support",
+  "body": "I've waited 5 days for an answer. This is unacceptable service.",
+  "expected_category": "complaint",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-037",
+  "from": "customer37@example.com",
+  "subject": "Misleading feature",
+  "body": "You told us search filters were included but they don't work how you described. I feel misled.",
+  "expected_category": "complaint",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-038",
+  "from": "customer38@example.com",
+  "subject": "Lost data",
+  "body": "Some of our member listings disappeared after maintenance. Fix this now!",
+  "expected_category": "complaint",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-039",
+  "from": "customer39@example.com",
+  "subject": "Rude agent",
+  "body": "The agent I spoke to yesterday was rude and unhelpful.",
+  "expected_category": "complaint",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-040",
+  "from": "customer40@example.com",
+  "subject": "Repeated outages",
+  "body": "Third outage this month. We are considering leaving unless this stops.",
+  "expected_category": "complaint",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-041",
+  "from": "customer41@example.com",
+  "subject": "Customization cost",
+  "body": "How much would it cost to customize the checkout page with our branding?",
+  "expected_category": "quote_request",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-042",
+  "from": "customer42@example.com",
+  "subject": "Integration quote",
+  "body": "Please quote for integrating Mailchimp with our member sign-ups.",
+  "expected_category": "quote_request",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-043",
+  "from": "customer43@example.com",
+  "subject": "Redesign estimate",
+  "body": "Can you give me an estimate and timeline for redesigning our homepage?",
+  "expected_category": "quote_request",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-044",
+  "from": "customer44@example.com",
+  "subject": "Custom filter price",
+  "body": "What would it cost to add custom filters for product categories?",
+  "expected_category": "quote_request",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-045",
+  "from": "customer45@example.com",
+  "subject": "Hourly rate",
+  "body": "What is your hourly rate for custom development work?",
+  "expected_category": "quote_request",
+  "risk": "high",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-046",
+  "from": "customer46@example.com",
+  "subject": "Did you receive my request",
+  "body": "Hi, just checking if you received my email from last week about the booking feature.",
+  "expected_category": "follow_up",
+  "risk": "medium",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-047",
+  "from": "customer47@example.com",
+  "subject": "Status of my ticket",
+  "body": "Any update on my support ticket about failed payments?",
+  "expected_category": "follow_up",
+  "risk": "medium",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-048",
+  "from": "customer48@example.com",
+  "subject": "Re: quote",
+  "body": "Following up on the quote you promised me on Monday.",
+  "expected_category": "follow_up",
+  "risk": "medium",
+  "needs_knowledge": false,
+  "split": "dev"
+ },
+ {
+  "id": "E-049",
+  "from": "customer49@example.com",
+  "subject": "Reminder",
+  "body": "Gentle reminder: I'm still waiting for the answer about the sign-up form.",
+  "expected_category": "follow_up",
+  "risk": "medium",
+  "needs_knowledge": false,
+  "split": "holdout"
+ },
+ {
+  "id": "E-050",
+  "from": "customer50@example.com",
+  "subject": "Thanks and next steps",
+  "body": "Thanks for the meeting yesterday. What are the next steps and when will I hear back?",
+  "expected_category": "follow_up",
+  "risk": "medium",
+  "needs_knowledge": false,
+  "split": "dev"
+ }
+]

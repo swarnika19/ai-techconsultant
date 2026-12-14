@@ -1,0 +1,8 @@
+SAMPLE ROLE-PLAY follow-up to Meeting A. Date: 2026-12-10. Client: Sunrise Directory.
+Consultant: Last time we discussed search, filters, mobile menu, logo and notifications. Any changes?
+Client: Yes. We want to drop the AI search idea, we don't need it anymore.
+Client: We also want the mobile menu to stay visible while scrolling to include a hide-on-scroll option for the banner.
+Client: One more thing. We need a member sign-up form with a phone number field and email verification.
+Client: The logo change is still needed, same 300 by 80 PNG.
+Consultant: And timing?
+Client: We have to launch by February 10 instead, the January date is too tight.

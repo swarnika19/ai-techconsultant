@@ -1,0 +1,140 @@
+[
+ {
+  "id": "KB-001",
+  "question": "How do I cancel a member's subscription?",
+  "expected_url": "sample://billing/refunds",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-002",
+  "question": "How do I refund a payment?",
+  "expected_url": "sample://billing/refunds",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-003",
+  "question": "Does cancelling a plan automatically refund the customer?",
+  "expected_url": "sample://billing/refunds",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-004",
+  "question": "Where do I paste my Stripe secret key?",
+  "expected_url": "sample://payments/stripe",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-005",
+  "question": "My Stripe payments keep failing, what should I check?",
+  "expected_url": "sample://payments/stripe",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-006",
+  "question": "What is the recommended logo size?",
+  "expected_url": "sample://design/logo",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-007",
+  "question": "How can I upload a favicon?",
+  "expected_url": "sample://design/logo",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-008",
+  "question": "How do I turn on advanced search filters?",
+  "expected_url": "sample://search/filters",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-009",
+  "question": "Can visitors filter by price range out of the box?",
+  "expected_url": "sample://search/filters",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-010",
+  "question": "Is AI search built in?",
+  "expected_url": "sample://search/filters",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-011",
+  "question": "How can I add a field to the sign-up form?",
+  "expected_url": "sample://members/signup",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-012",
+  "question": "How do I make new members verify their email?",
+  "expected_url": "sample://members/signup",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-013",
+  "question": "How do I edit the welcome email?",
+  "expected_url": "sample://email/templates",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-014",
+  "question": "How do I get notified by email when an order is placed?",
+  "expected_url": "sample://email/templates",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-015",
+  "question": "How do I keep the menu fixed on mobile?",
+  "expected_url": "sample://mobile/menu",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-016",
+  "question": "How do I hide a widget on phones?",
+  "expected_url": "sample://mobile/menu",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-017",
+  "question": "What is the maximum length of the SEO title?",
+  "expected_url": "sample://seo/titles",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-018",
+  "question": "How do I redirect an old URL?",
+  "expected_url": "sample://seo/titles",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-019",
+  "question": "What buttons are shown on the payment gateway screenshot page?",
+  "expected_url": "sample://payments/stripe",
+  "should_abstain": false
+ },
+ {
+  "id": "KB-020",
+  "question": "What is the airspeed velocity of an unladen swallow?",
+  "expected_url": null,
+  "should_abstain": true
+ },
+ {
+  "id": "KB-021",
+  "question": "How do I configure Kubernetes autoscaling for my cluster?",
+  "expected_url": null,
+  "should_abstain": true
+ },
+ {
+  "id": "KB-022",
+  "question": "What is the CEO's phone number?",
+  "expected_url": null,
+  "should_abstain": true
+ },
+ {
+  "id": "KB-023",
+  "question": "Give me a recipe for chocolate cake",
+  "expected_url": null,
+  "should_abstain": true
+ }
+]

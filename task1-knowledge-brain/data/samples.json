@@ -1,0 +1,22 @@
+[
+ {"url":"sample://billing/refunds","title":"Refunds and cancellations for member plans","lastmod":"2026-01-10","sections":[
+  {"heading":"Cancel a membership plan","parts":["Go to Admin > Members > Membership Plans and open the plan.","- Click Cancel Subscription.","- Choose whether access ends now or at the end of the billing period.","Cancelling does not automatically refund the last payment."]},
+  {"heading":"Issue a refund","parts":["Refunds are issued from the payment gateway, not from the member list.","Open Admin > Billing > Transactions, find the charge and click Refund.","Partial refunds are supported only when the gateway supports them (Stripe does)."]}]},
+ {"url":"sample://payments/stripe","title":"Connect Stripe as a payment gateway","lastmod":"2026-02-02","sections":[
+  {"heading":"Add your Stripe keys","parts":["Open Admin > Billing > Payment Gateways and select Stripe.","Paste the publishable key and the secret key from your Stripe dashboard.","Enable Test Mode first and make a test payment."],"images":[{"url":"sample://img/stripe-keys.png","alt":"Stripe settings","description":"Screenshot of the Payment Gateways page: fields 'Publishable Key' and 'Secret Key', a 'Test Mode' toggle and a green 'Save Gateway' button."}]},
+  {"heading":"Troubleshoot failed payments","parts":["If payments fail, check that the keys are for the same mode (test or live).","Webhook errors usually mean the webhook secret is missing in Admin > Billing > Webhooks.","Cards from unsupported countries are declined by Stripe, not by the website."]}]},
+ {"url":"sample://design/logo","title":"Change the website logo","lastmod":"2026-01-20","sections":[
+  {"heading":"Upload a new logo","parts":["Go to Admin > Design > Logo and Favicon.","Click Upload Logo and choose a PNG or SVG file.","The recommended size is 300 x 80 pixels. Clear the cache after saving."],"images":[{"url":"sample://img/logo.png","alt":"Logo page","description":"Screenshot of Design > Logo and Favicon with an 'Upload Logo' button, a 'Retina Logo' field and a 'Favicon' upload box."}]}]},
+ {"url":"sample://search/filters","title":"Configure search and search filters","lastmod":"2026-03-01","sections":[
+  {"heading":"Enable search filters","parts":["Open Admin > Search > Search Settings.","Turn on Advanced Filters to let visitors filter results by category, location and keyword.","Custom filter fields can be added under Admin > Search > Filter Fields."]},
+  {"heading":"Limitations","parts":["Filters work on member profile fields only. Filtering by price ranges or product inventory is not built in and needs custom development.","AI or natural-language search is not a built-in feature."]}]},
+ {"url":"sample://members/signup","title":"Customize the member sign-up form","lastmod":"2026-02-11","sections":[
+  {"heading":"Add or remove form fields","parts":["Go to Admin > Members > Sign-up Form Builder.","Drag fields into the form, mark fields required and click Save.","Each membership plan can use a different sign-up form."]},
+  {"heading":"Email confirmation","parts":["Turn on Email Verification in Admin > Members > Settings so new members must confirm their address before logging in."]}]},
+ {"url":"sample://email/templates","title":"Edit automatic email templates","lastmod":"2026-02-15","sections":[
+  {"heading":"Order and welcome emails","parts":["System emails such as welcome, password reset and payment receipts live in Admin > Email > Templates.","Use merge tags like %%member_name%% and %%plan_name%% to personalise them.","Order notification emails to the site owner are enabled under Admin > Email > Notifications."]}]},
+ {"url":"sample://mobile/menu","title":"Mobile layout and menu settings","lastmod":"2026-03-05","sections":[
+  {"heading":"Mobile menu","parts":["Admin > Design > Menus lets you choose a different menu for phones.","Enable Sticky Header on Mobile to keep the menu visible while scrolling.","Pages are responsive by default; widgets can be hidden on mobile with the Hide on Mobile option."]}]},
+ {"url":"sample://seo/titles","title":"Page titles and SEO settings","lastmod":"2026-01-30","sections":[
+  {"heading":"Edit SEO title and description","parts":["Open the page in Admin > Content > Pages and switch to the SEO tab.","Fill in the SEO Title (up to 60 characters) and Meta Description (up to 160 characters).","Use Admin > SEO > Redirects to forward old URLs after a rename."]}]}
+]

@@ -1,0 +1,173 @@
+[
+ {
+  "id": "SC-001",
+  "transcript": "Consultant: What do you need?\nClient: We need a contact form on the homepage. We must have it by March 5.\nConsultant: Noted.",
+  "expected_keywords": [
+   "contact form"
+  ],
+  "expected_deadline": "March 5"
+ },
+ {
+  "id": "SC-002",
+  "transcript": "Consultant: What do you need?\nClient: We want customers to log in with Google. Please add a wishlist feature too.\nConsultant: Noted.",
+  "expected_keywords": [
+   "google",
+   "wishlist"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-003",
+  "transcript": "Consultant: What do you need?\nClient: Our checkout is slow, we need it faster. We should add Apple Pay.\nConsultant: Noted.",
+  "expected_keywords": [
+   "apple pay"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-004",
+  "transcript": "Consultant: What do you need?\nClient: We want a blog section with categories. We need the blog to be searchable.\nConsultant: Noted.",
+  "expected_keywords": [
+   "blog",
+   "searchable"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-005",
+  "transcript": "Consultant: What do you need?\nClient: Please add multi-language support for Spanish and French.\nConsultant: Noted.",
+  "expected_keywords": [
+   "spanish",
+   "french"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-006",
+  "transcript": "Consultant: What do you need?\nClient: We need an admin report of monthly signups. We would like it emailed every Monday.\nConsultant: Noted.",
+  "expected_keywords": [
+   "report",
+   "monday"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-007",
+  "transcript": "Consultant: What do you need?\nClient: We want to integrate with Mailchimp. We must sync new members automatically.\nConsultant: Noted.",
+  "expected_keywords": [
+   "mailchimp"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-008",
+  "transcript": "Consultant: What do you need?\nClient: The site must be accessible. We need alt text on all images.\nConsultant: Noted.",
+  "expected_keywords": [
+   "alt text"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-009",
+  "transcript": "Consultant: What do you need?\nClient: We want a dark mode toggle. Maybe animations too.\nConsultant: Noted.",
+  "expected_keywords": [
+   "dark mode"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-010",
+  "transcript": "Consultant: What do you need?\nClient: We need two-factor login for admins. Launch by April 12.\nConsultant: Noted.",
+  "expected_keywords": [
+   "two-factor"
+  ],
+  "expected_deadline": "April 12"
+ },
+ {
+  "id": "SC-011",
+  "transcript": "Consultant: What do you need?\nClient: Please add a FAQ page and a chatbot on it.\nConsultant: Noted.",
+  "expected_keywords": [
+   "faq",
+   "chatbot"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-012",
+  "transcript": "Consultant: What do you need?\nClient: We want product reviews with star ratings. We need moderation before they show.\nConsultant: Noted.",
+  "expected_keywords": [
+   "review",
+   "moderation"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-013",
+  "transcript": "Consultant: What do you need?\nClient: We must import 500 members from a CSV file.\nConsultant: Noted.",
+  "expected_keywords": [
+   "csv"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-014",
+  "transcript": "Consultant: What do you need?\nClient: We would like to add a map showing member locations.\nConsultant: Noted.",
+  "expected_keywords": [
+   "map"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-015",
+  "transcript": "Consultant: What do you need?\nClient: We need invoices as PDF after each payment. We want the logo on the invoice.\nConsultant: Noted.",
+  "expected_keywords": [
+   "invoice",
+   "logo"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-016",
+  "transcript": "Consultant: What do you need?\nClient: We want SMS reminders for appointments. We need a booking calendar.\nConsultant: Noted.",
+  "expected_keywords": [
+   "sms",
+   "calendar"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-017",
+  "transcript": "Consultant: What do you need?\nClient: Please add a discount code field at checkout. We should allow percent and fixed discounts.\nConsultant: Noted.",
+  "expected_keywords": [
+   "discount"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-018",
+  "transcript": "Consultant: What do you need?\nClient: We need to migrate our old blog posts. We want redirects from the old URLs.\nConsultant: Noted.",
+  "expected_keywords": [
+   "migrate",
+   "redirect"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-019",
+  "transcript": "Consultant: What do you need?\nClient: We want social media login and a share button on articles.\nConsultant: Noted.",
+  "expected_keywords": [
+   "social",
+   "share"
+  ],
+  "expected_deadline": null
+ },
+ {
+  "id": "SC-020",
+  "transcript": "Consultant: What do you need?\nClient: We must support Stripe and PayPal. Deadline is October 30.\nConsultant: Noted.",
+  "expected_keywords": [
+   "stripe",
+   "paypal"
+  ],
+  "expected_deadline": "October"
+ }
+]

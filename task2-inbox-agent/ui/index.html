@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Inbox Agent</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;margin:0;color:#1d2433;display:flex;height:100vh}
+#list{width:340px;border-right:1px solid #dde;overflow:auto}#main{flex:1;overflow:auto;padding:14px 20px}
+.item{padding:10px;border-bottom:1px solid #eef;cursor:pointer}.item:hover,.item.on{background:#f0f4ff}.tag{padding:1px 7px;border-radius:10px;font-size:12px;background:#eef}
+.high{background:#fcd9d9}.medium{background:#fff0c2}.low{background:#d8f5e0}.sent{background:#d8f5e0}.card{border:1px solid #dde;border-radius:8px;padding:12px;margin:10px 0}
+textarea,input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccd;border-radius:6px;font:inherit}.btn{padding:8px 14px;background:#2b59ff;color:#fff;border:0;border-radius:6px;cursor:pointer;margin:4px 4px 0 0}
+.g{background:#1f9d55}.r{background:#c0392b}.o{background:#667}.small{font-size:13px;color:#566}.warn{background:#fff4e5}.top{padding:10px;border-bottom:1px solid #dde}</style></head><body>
+<div id="list"><div class="top"><b>Inbox</b> <span class="small" id="mode"></span><br>
+<button class="btn" onclick="seed()">Load 5 sample emails</button><button class="btn o" onclick="tab('new')">New email</button><button class="btn o" onclick="tab('learn')">Learning</button></div><div id="items"></div></div>
+<div id="main"></div>
+<script>
+const $=id=>document.getElementById(id);const E=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));let EM=[],SEL=null,VIEW='mail';
+async function api(p,b){const r=await fetch(p,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error||j.reason||JSON.stringify(j));return j}
+async function refresh(){EM=await api('/api/emails');$('items').innerHTML=EM.map(e=>`<div class="item ${e.id==SEL?'on':''}" onclick="SEL='${e.id}';VIEW='mail';draw()"><b>${E(e.email.subject)}</b><br><span class="tag">${e.classification.category}</span> <span class="tag ${e.classification.risk}">${e.classification.risk} risk</span> <span class="tag ${e.status=='sent'?'sent':''}">${e.status}${e.auto?' (auto)':''}</span></div>`).join('')||'<div class="item small">No emails yet.</div>';draw()}
+function tab(v){VIEW=v;draw()}
+async function seed(){await api('/api/seed',{n:5});refresh()}
+function draw(){if(VIEW=='new')return drawNew();if(VIEW=='learn')return drawLearn();const e=EM.find(x=>x.id==SEL);if(!e){$('main').innerHTML='<p class="small">Select an email, or load samples.</p>';return}
+ const d=e.draft;let h=`<h2>${E(e.email.subject)}</h2><div class="small">From ${E(e.email.from)} · ${e.receivedAt} · prompt v${e.promptVersion}</div><div class="card">${E(e.email.body).replace(/\n/g,'<br>')}</div>
+ <div class="card"><b>Triage</b> <span class="tag">${e.classification.category}</span> <span class="tag ${e.classification.risk}">${e.classification.risk} risk</span> <span class="tag">urgency ${e.classification.urgency}</span></div>`;
+ if(e.status=='blocked_kb_unavailable')h+='<div class="card warn"><b>Knowledge service unavailable.</b> No draft was written, so nothing can be invented. Start Task 1 and re-submit, or write a reply manually below.</div>';
+ if(e.kb.status!='skipped')h+=`<div class="card"><b>Evidence from Knowledge Brain</b> <span class="tag">${e.kb.status}</span>${e.kb.sources.map(s=>`<div class="small">• ${E(s.title)} — ${E(s.url)}</div>`).join('')}</div>`;
+ if(d)h+=`<div class="card"><b>Draft reply</b> ${d.requires_human?'<span class="tag medium">human approval required</span>':''}<div class="small">${E(d.next_action)}${d.follow_up_days?' · follow up in '+d.follow_up_days+' day(s)':''}</div></div>`;
+ if(e.status=='pending'||e.status=='blocked_kb_unavailable'){h+=`<textarea id="ft" rows="10">${E(d?d.reply:'')}</textarea><input id="reason" placeholder="Reason for correction (optional, used for learning)">
+  <div>${d?`<button class="btn g" onclick="rev('approve')">Approve & send</button><button class="btn" onclick="rev('edit')">Send my edit</button>`:`<button class="btn" onclick="rev('edit')">Send my reply</button>`}<button class="btn r" onclick="rev('reject')">Reject</button><button class="btn o" onclick="rev('escalate')">Needs expert</button></div>`}
+ else h+=`<div class="card"><b>Status: ${e.status}</b>${e.auto?' (autonomous)':''}<div class="small">${E(e.sentText||'').replace(/\n/g,'<br>')}</div>${e.status=='sent'&&!e.flaggedBad?`<button class="btn r" onclick="flag('${e.id}')">Flag as bad (disables autonomy)</button>`:''}${e.flaggedBad?'<span class="tag high">flagged bad</span>':''}</div>`;
+ $('main').innerHTML=h}
+async function rev(a){try{await api(`/api/emails/${SEL}/review`,{action:a,finalText:$('ft').value,reason:$('reason').value,by:'reviewer'});refresh()}catch(e){alert(e.message)}}
+async function flag(id){await api(`/api/emails/${id}/flag`,{});refresh()}
+function drawNew(){$('main').innerHTML='<h2>New email</h2><input id="nf" placeholder="From"><input id="ns" placeholder="Subject"><textarea id="nb" rows="8" placeholder="Email body"></textarea><button class="btn" onclick="sub()">Process</button> <span id="nbusy" class="small"></span>'}
+async function sub(){$('nbusy').textContent='Working…';try{const r=await api('/api/emails',{from:$('nf').value,subject:$('ns').value,body:$('nb').value});SEL=r.id;VIEW='mail';refresh()}catch(e){alert(e.message)}}
+async function drawLearn(){const s=await api('/api/state');$('main').innerHTML=`<h2>Learning & autonomy</h2><div class="card"><b>20-in-a-row rule</b><div class="small">A category needs ${s.streakNeeded} consecutive unchanged, source-backed approvals. Refund, complaint, quote and project emails never go autonomous.</div><table width="100%">`+
+ s.categories.map(c=>`<tr><td>${c.category}</td><td>streak ${c.streak}/${s.streakNeeded}</td><td>auto-sent ${c.autoSent}</td><td>${c.autonomyEnabled?'<span class="tag sent">AUTONOMOUS</span> <button class="btn r" onclick="auto(\'${c.category}\',false)">Disable</button>':(c.eligible?`<button class="btn" onclick="auto('${c.category}',true)">Enable trial</button>`:'<span class="small">not eligible</span>')}</td></tr>`).join('')+`</table></div>
+ <div class="card"><b>Prompt versions</b> <button class="btn" onclick="learn()">Learn from human edits</button>`+s.prompts.map(p=>`<div class="small">v${p.n} <span class="tag">${p.status}</span> ${E(p.note)}${p.evalResult?` · eval acc ${(p.evalResult.classificationAcc*100).toFixed(0)}% unsafe ${p.evalResult.unsafe}`:''}<br>${p.styleRules.map(E).join(' | ')}<br>${p.status!='active'?`<button class="btn o" onclick="pev(${p.n},'evaluate')">Evaluate</button><button class="btn" onclick="pev(${p.n},'activate')">${p.status=='candidate'?'Activate':'Roll back to this'}</button>`:''}</div>`).join('')+`</div>
+ <div class="card small"><b>Audit log</b><br>${s.audit.map(a=>a.at.slice(11,19)+' '+E(a.event)).join('<br>')}<br>Usage: ${s.usage.calls} calls · $${s.usage.costUsd.toFixed(4)}</div>`}
+async function auto(c,on){try{await api('/api/autonomy/'+c,{on})}catch(e){alert(e.message)}drawLearn()}
+async function learn(){try{await api('/api/learn',{})}catch(e){alert(e.message)}drawLearn()}
+async function pev(n,a){try{await api(`/api/prompts/${n}/${a}`,{});}catch(e){alert(e.message)}drawLearn()}
+api('/api/health').then(h=>$('mode').textContent=h.mock_llm?'(MOCK mode)':'');refresh();
+</script></body></html>
